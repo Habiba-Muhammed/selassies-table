@@ -19,8 +19,8 @@ public class ReservationRepository {
     private final AtomicLong sequence = new AtomicLong();
 
     public ReservationRepository() {
-        save(new Reservation(null, 2L, LocalDate.of(2026, 12, 12), LocalTime.of(19, 0), 4, "Ama Owusu", "0244000111"));
-        save(new Reservation(null, 1L, LocalDate.of(2026, 12, 12), LocalTime.of(20, 0), 2, "Kofi Mensah", "0201234567"));
+        save(new Reservation(null, 2L, LocalDate.of(2026, 12, 12), LocalTime.of(19, 0), 4, "Ama Owusu", "0244000111", null));
+        save(new Reservation(null, 1L, LocalDate.of(2026, 12, 12), LocalTime.of(20, 0), 2, "Kofi Mensah", "0201234567", null));
     }
 
     public List<Reservation> findAll() {
@@ -31,12 +31,16 @@ public class ReservationRepository {
         return findAll().stream().filter(r -> r.getDate().equals(date)).toList();
     }
 
+    public List<Reservation> findByTableId(Long tableId) {
+        return findAll().stream().filter(r -> r.getTableId().equals(tableId)).toList();
+    }
+
     public Optional<Reservation> findById(Long id) { return Optional.ofNullable(store.get(id)); }
 
     public Reservation save(Reservation r) {
         Long id = r.getId() != null ? r.getId() : sequence.incrementAndGet();
         Reservation saved = new Reservation(id, r.getTableId(), r.getDate(), r.getTime(),
-                r.getPartySize(), r.getGuestName(), r.getPhone());
+                r.getPartySize(), r.getGuestName(), r.getPhone(), r.getEnd());
         store.put(id, saved);
         return saved;
     }
